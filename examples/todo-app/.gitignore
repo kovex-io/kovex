@@ -1,0 +1,6 @@
+# Made by `pnpm vendor`, `pnpm install`, `pnpm build` and `pnpm migrate`. The lockfile pins the vendored tarballs'
+# hashes, which change with every build of the packages, so each checkout writes its own.
+vendor/
+public/
+data/
+pnpm-lock.yaml

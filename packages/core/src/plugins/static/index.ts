@@ -1,0 +1,6 @@
+export { Static } from './static-plugin.ts'
+export type { StaticConfig } from './static-plugin.ts'
+export type { SpaConfig } from './spa-fallback.ts'
+export { isFingerprintedAsset } from './cache-policy.ts'
+export type { FileStat, StaticFileSystem } from './file-system.ts'
+export { StaticConfigError } from './static-messages.ts'

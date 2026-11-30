@@ -1,0 +1,41 @@
+{
+  "maxEntries": 6,
+  "entries": [
+    {
+      "file": "packages/build/src/load-app.ts",
+      "name": "unknown-member",
+      "value": 1,
+      "reason": "The default export of a dynamically imported user module: a trust boundary, narrowed by the app check right after the import."
+    },
+    {
+      "file": "packages/build/src/manifest.ts",
+      "name": "unknown-member",
+      "value": 1,
+      "reason": "A route schema is opaque to the manifest; schemaFingerprint and generatePrepare narrow it when they read it."
+    },
+    {
+      "file": "packages/build/test/guards/unsafe-types-scan.test.ts",
+      "name": "ts-ignore",
+      "value": 4,
+      "reason": "The scanner's own test: the directives appear in test names and in the source text it scans."
+    },
+    {
+      "file": "packages/build/test/helpers/output-log.ts",
+      "name": "as-assertion",
+      "value": 1,
+      "reason": "OutputMark is a branded number; this is the one place a mark is minted."
+    },
+    {
+      "file": "test-support/guards/unsafe-types.ts",
+      "name": "ts-expect-error",
+      "value": 2,
+      "reason": "The scanner's own patterns for the directive it reports."
+    },
+    {
+      "file": "test-support/values.ts",
+      "name": "as-assertion",
+      "value": 1,
+      "reason": "ofWrongType is the one deliberate cast in the tests: it hands a runtime check a value of the wrong type to prove the check refuses it."
+    }
+  ]
+}

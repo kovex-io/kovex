@@ -1,0 +1,36 @@
+{
+  "name": "kovex-todo-app",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "vendor": "node scripts/vendor.ts",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate deploy",
+    "build:web": "node scripts/build-web.ts",
+    "build": "pnpm build:web && kovex build src/server.ts --out dist",
+    "dev": "pnpm build:web && pnpm migrate && kovex dev src/server.ts",
+    "start": "prisma migrate deploy && node dist/server.mjs",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@kovex/core": "0.1.0",
+    "better-sqlite3": "12.11.1",
+    "prisma": "7.10.1"
+  },
+  "devDependencies": {
+    "@kovex/build": "0.1.0",
+    "@prisma/adapter-better-sqlite3": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "^7.0.2"
+  }
+}

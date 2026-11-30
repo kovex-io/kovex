@@ -1,0 +1,23 @@
+{
+  "maxEntries": 3,
+  "entries": [
+    {
+      "file": "artifacts.ts",
+      "name": "generateArtifacts",
+      "value": 27,
+      "reason": "Most of its lines are the template of the generated module, kept whole so the emitted file can be read in one place."
+    },
+    {
+      "file": "dev/reporter.ts",
+      "name": "createReporter",
+      "value": 27,
+      "reason": "A factory returning four one-statement reporter methods over one shared line writer; its length is the number of events, with no branching."
+    },
+    {
+      "file": "dev/watcher.ts",
+      "name": "createWatcher",
+      "value": 42,
+      "reason": "A closure over the debounce state (pending paths and the flush timer) shared by four inner functions, each under ten lines; splitting it would turn that state into a class or module-level variables."
+    }
+  ]
+}

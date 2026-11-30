@@ -1,0 +1,16 @@
+// prisma-client-js writes plain JavaScript under node_modules. The newer prisma-client generator writes TypeScript
+// into the source tree, which Node will not strip inside node_modules and which the repository's type guards scan.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Todo {
+  id        Int      @id @default(autoincrement())
+  title     String
+  done      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

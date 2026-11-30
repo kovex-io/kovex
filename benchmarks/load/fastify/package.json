@@ -1,0 +1,10 @@
+{
+  "name": "kovex-load-fastify",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fastify/static": "11.0.0",
+    "fastify": "5.12.8",
+    "mysql2": "3.24.6"
+  }
+}

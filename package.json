@@ -1,0 +1,32 @@
+{
+  "name": "kovex-monorepo",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --import tsx --conditions=@kovex/source --test \"packages/*/test/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "bench": "pnpm --dir benchmarks bench",
+    "bench:memory": "node scripts/bench-memory.ts",
+    "bench:cost": "node scripts/bench-cost.ts",
+    "bench:compare": "node scripts/bench-compare.ts",
+    "swagger-ui:pin": "node --import tsx scripts/update-swagger-ui.ts",
+    "kovex": "node packages/build/src/cli.ts",
+    "build": "pnpm -r build",
+    "check:pack": "node scripts/release/check-pack.ts",
+    "changeset": "changeset",
+    "version": "changeset version && node scripts/release/sync-versions.ts && pnpm install --lockfile-only"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.0.3",
+    "@types/node": "^26.6.6",
+    "autocannon": "^8.0.0",
+    "esbuild": "0.28.2",
+    "tsx": "^4.23.15",
+    "typebox": "^1.4.6",
+    "typescript": "^7.0.2",
+    "typescript-ast": "npm:typescript@5.9.3"
+  }
+}

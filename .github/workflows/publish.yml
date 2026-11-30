@@ -1,0 +1,202 @@
+name: Publish
+
+# dev: a snapshot under the npm tag "dev" while changesets are pending. main: the release, its tag and its GitHub Release.
+# Run by hand to finish a release that failed part-way; every step checks what is already done.
+# The jobs that build and test never hold the publishing identity: they hand the tarballs to a job that only uploads them.
+on:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PNPM_VERSION: 10
+  NODE_VERSION: 22.18.0
+  # npm trusted publishing needs npm 11.5.1 or newer; Node 22.18 ships npm 10.
+  NPM_VERSION: 11.21.2
+  REGISTRY: https://registry.npmjs.org
+  TARBALLS: tarballs
+
+jobs:
+  snapshot-build:
+    name: Build the snapshot
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      has_changesets: ${{ steps.state.outputs.has_changesets }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - id: state
+        run: node scripts/release/release-state.ts
+      - name: Give the packages a snapshot version
+        if: steps.state.outputs.has_changesets == 'true'
+        # The examples and KOVEX_VERSION repeat the packages' version, and tests check both.
+        run: |
+          pnpm changeset version --snapshot dev
+          node scripts/release/sync-versions.ts
+      - if: steps.state.outputs.has_changesets == 'true'
+        run: pnpm build
+      - if: steps.state.outputs.has_changesets == 'true'
+        run: pnpm typecheck
+      - if: steps.state.outputs.has_changesets == 'true'
+        run: pnpm test
+      - name: Check what the tarballs contain
+        if: steps.state.outputs.has_changesets == 'true'
+        run: node scripts/release/check-pack.ts "$RUNNER_TEMP/$TARBALLS"
+      - name: Install the tarballs into an empty project and use them
+        if: steps.state.outputs.has_changesets == 'true'
+        run: node scripts/release/smoke-install.ts "$RUNNER_TEMP/$TARBALLS"
+      - name: Hand the tarballs to the publishing job
+        if: steps.state.outputs.has_changesets == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.TARBALLS }}
+          path: ${{ runner.temp }}/${{ env.TARBALLS }}/*.tgz
+          if-no-files-found: error
+
+  snapshot-publish:
+    name: Snapshot to the dev tag
+    needs: snapshot-build
+    if: needs.snapshot-build.outputs.has_changesets == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm-dev
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      # No dependency is installed and no package script runs here: the scripts below use Node alone.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          registry-url: ${{ env.REGISTRY }}
+      - run: npm install --global "npm@$NPM_VERSION"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ env.TARBALLS }}
+          path: ${{ runner.temp }}/${{ env.TARBALLS }}
+      - run: node scripts/release/publish-packages.ts "$RUNNER_TEMP/$TARBALLS" dev
+
+  release-build:
+    name: Build the release
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      tag: ${{ steps.state.outputs.tag }}
+      tag_exists: ${{ steps.state.outputs.tag_exists }}
+      to_publish: ${{ steps.state.outputs.to_publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - id: state
+        run: node scripts/release/release-state.ts
+      - name: Refuse to release while changesets are pending
+        if: steps.state.outputs.has_changesets == 'true'
+        run: |
+          echo "::error::main holds changesets that bump a package, so it has changes with no changelog entry. Merge the refreshed Version Packages pull request into dev, then release again."
+          exit 1
+      - if: steps.state.outputs.to_publish != ''
+        run: pnpm build
+      - if: steps.state.outputs.to_publish != ''
+        run: pnpm typecheck
+      - if: steps.state.outputs.to_publish != ''
+        run: pnpm test
+      - name: Check what the tarballs contain
+        if: steps.state.outputs.to_publish != ''
+        run: node scripts/release/check-pack.ts "$RUNNER_TEMP/$TARBALLS"
+      - name: Install the tarballs into an empty project and use them
+        if: steps.state.outputs.to_publish != ''
+        run: node scripts/release/smoke-install.ts "$RUNNER_TEMP/$TARBALLS"
+      - name: Hand the tarballs to the publishing job
+        if: steps.state.outputs.to_publish != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.TARBALLS }}
+          path: ${{ runner.temp }}/${{ env.TARBALLS }}/*.tgz
+          if-no-files-found: error
+
+  release-publish:
+    name: Release to the latest tag
+    needs: release-build
+    if: needs.release-build.outputs.to_publish != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      # No dependency is installed and no package script runs here: the scripts below use Node alone.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          registry-url: ${{ env.REGISTRY }}
+      - run: npm install --global "npm@$NPM_VERSION"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ env.TARBALLS }}
+          path: ${{ runner.temp }}/${{ env.TARBALLS }}
+      - run: node scripts/release/publish-packages.ts "$RUNNER_TEMP/$TARBALLS" latest
+
+  tag:
+    name: Tag and GitHub Release
+    needs: [release-build, release-publish]
+    # Runs after a publish, and also on a re-run where everything was already on npm and the publish job was skipped.
+    if: ${{ !cancelled() && needs.release-build.result == 'success' && needs.release-publish.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TAG: ${{ needs.release-build.outputs.tag }}
+    steps:
+      # The tags ruleset lets only this App create v* tags.
+      - id: app
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ steps.app.outputs.token }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Create the tag if it does not exist
+        if: needs.release-build.outputs.tag_exists == 'false'
+        env:
+          BOT: ${{ steps.app.outputs.app-slug }}[bot]
+        run: |
+          git -c "user.name=$BOT" -c "user.email=$BOT@users.noreply.github.com" tag --annotate "$TAG" --message "$TAG"
+          git push origin "refs/tags/$TAG"
+      - name: Create the GitHub Release if it does not exist
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then exit 0; fi
+          node scripts/release/release-notes.ts > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"

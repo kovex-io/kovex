@@ -1,0 +1,70 @@
+name: Release pull requests
+
+# After each push to dev: keep "Version Packages" (into dev) or "Release vX.Y.Z" (dev into main) up to date.
+on:
+  push:
+    branches: [dev]
+  # By hand: after the one-time setup, or when a run failed.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-prs
+  cancel-in-progress: false
+
+env:
+  PNPM_VERSION: 10
+  NODE_VERSION: 22.18.0
+
+jobs:
+  release-prs:
+    name: Version and release pull requests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # A pull request opened with the built-in token does not start CI, so its required checks would never report.
+      - id: app
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      # The App token is handed only to the two steps that open pull requests, never left in the checkout.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: dev
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - id: state
+        run: node scripts/release/release-state.ts
+      - name: Open or update "Version Packages"
+        if: steps.state.outputs.has_changesets == 'true'
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          github-token: ${{ steps.app.outputs.token }}
+          version-script: pnpm run version
+          pr-title: Version Packages
+          commit-message: Version Packages
+      - name: Open or update the release pull request
+        if: steps.state.outputs.has_changesets == 'false' && steps.state.outputs.to_publish != ''
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          TITLE: Release ${{ steps.state.outputs.tag }}
+        run: |
+          node scripts/release/release-notes.ts > "$RUNNER_TEMP/notes.md"
+          number="$(gh pr list --base main --head dev --state open --json number --jq '.[0].number // empty')"
+          if [ -z "$number" ]; then
+            gh pr create --base main --head dev --title "$TITLE" --body-file "$RUNNER_TEMP/notes.md"
+          else
+            gh pr edit "$number" --title "$TITLE" --body-file "$RUNNER_TEMP/notes.md"
+          fi

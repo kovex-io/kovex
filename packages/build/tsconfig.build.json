@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": true,
+    "types": ["node"],
+    // The root maps @kovex/core to its source for the typecheck; the emitted package must import the published one.
+    "paths": {}
+  },
+  "include": ["src"]
+}

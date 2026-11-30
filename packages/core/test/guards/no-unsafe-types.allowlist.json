@@ -1,0 +1,113 @@
+{
+  "maxEntries": 18,
+  "entries": [
+    {
+      "file": "packages/core/src/app/app.ts",
+      "name": "as-assertion",
+      "value": 1,
+      "reason": "install() takes its config as a conditional rest tuple so a plugin without config needs no argument; TypeScript cannot resolve config[0] to C inside the generic body."
+    },
+    {
+      "file": "packages/core/src/app/artifacts.ts",
+      "name": "unknown-return",
+      "value": 2,
+      "reason": "PrepareFn is the trust boundary for a request part: it takes untyped input and its result is typed only by the route schema. withSortedKeys walks an arbitrary JSON Schema value for the fingerprint."
+    },
+    {
+      "file": "packages/core/src/app/contract/contract-guard.ts",
+      "name": "as-assertion",
+      "value": 1,
+      "reason": "passedByPolicy is the one place a value becomes a ContractBody: the route's schema is known only at run time, so the mark is the policy's word that it handled the value."
+    },
+    {
+      "file": "packages/core/src/context/ctx.ts",
+      "name": "as-assertion",
+      "value": 5,
+      "reason": "Ctx<S> types params, query and body from the route spec, a compile-time phantom; the values come from the router, the query parser and the validation plugin, which checked them against that same spec."
+    },
+    {
+      "file": "packages/core/src/context/ctx.ts",
+      "name": "unknown-member",
+      "value": 4,
+      "reason": "The lazily parsed query and the parts handed to setParsed are typed by the route spec S only at the public getters; their producer (the validation plugin) works on any schema."
+    },
+    {
+      "file": "packages/core/src/controllers/controllers.ts",
+      "name": "as-assertion",
+      "value": 3,
+      "reason": "A controller is any decorated class or instance; its name, arity, constructor and methods are read reflectively after the decorator metadata check."
+    },
+    {
+      "file": "packages/core/src/controllers/controllers.ts",
+      "name": "banned-type",
+      "value": 3,
+      "reason": "ControllerInput accepts any class or any instance: no narrower type describes 'a class a user decorated', and the metadata check at registration is the real guard."
+    },
+    {
+      "file": "packages/core/src/controllers/controllers.ts",
+      "name": "unknown-return",
+      "value": 1,
+      "reason": "RouteRegistrar.route ignores the registrar's return value, so Kovex (which returns this) satisfies it structurally without the interface naming Kovex."
+    },
+    {
+      "file": "packages/core/src/controllers/decorators.ts",
+      "name": "any",
+      "value": 2,
+      "reason": "The constraints 'any class' and 'any method' in decorator signatures need any[] constructor arguments and an any this; unknown would reject real classes and methods."
+    },
+    {
+      "file": "packages/core/src/controllers/decorators.ts",
+      "name": "as-assertion",
+      "value": 5,
+      "reason": "DecoratorMetadataObject is Record<PropertyKey, unknown>; the CONTROLLER symbol key is written only by ownMeta in this file. 'undefined as never' is the decorator's conditional return type that turns a handler mismatch into a compile error."
+    },
+    {
+      "file": "packages/core/src/controllers/decorators.ts",
+      "name": "banned-type",
+      "value": 2,
+      "reason": "getControllerMeta and @Controller accept any class; the decorator metadata lookup is the check."
+    },
+    {
+      "file": "packages/core/src/controllers/decorators.ts",
+      "name": "unknown-return",
+      "value": 1,
+      "reason": "Type-level constraints only: a route method may return any value, which toReply converts; nothing reads the unknown."
+    },
+    {
+      "file": "packages/core/src/controllers/metadata.ts",
+      "name": "as-assertion",
+      "value": 1,
+      "reason": "Polyfills Symbol.metadata, which Node 22 does not define and the lib types declare readonly; assigning it needs the one cast."
+    },
+    {
+      "file": "packages/core/src/http/transport.ts",
+      "name": "unknown-return",
+      "value": 1,
+      "reason": "A RawHandler's return value is ignored by both transports (it may be void or a promise); the reply goes out through the Responder."
+    },
+    {
+      "file": "packages/core/src/plugins/content-negotiation/content-negotiation.ts",
+      "name": "unknown-return",
+      "value": 2,
+      "reason": "A body codec parses bytes from the network: the result is untyped until the validation plugin checks it against the route schema."
+    },
+    {
+      "file": "packages/core/src/plugins/validation/validation.ts",
+      "name": "unknown-member",
+      "value": 2,
+      "reason": "A request part before and after the schema check: untyped input in PartRequest, and a value typed only by the route schema in PartResult."
+    },
+    {
+      "file": "packages/core/src/support/runtime/config.ts",
+      "name": "as-assertion",
+      "value": 1,
+      "reason": "defineConfig fills the config from the environment key by key, coercing each against its property schema, and throws on any failure; what remains is Static<S> by construction."
+    },
+    {
+      "file": "packages/core/src/support/schema/clone-data.ts",
+      "name": "as-assertion",
+      "value": 1,
+      "reason": "cloneData returns a structural copy of V built key by key; the compiler cannot see that a rebuilt array or record has the type of its source."
+    }
+  ]
+}

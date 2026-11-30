@@ -1,0 +1,20 @@
+{
+  "name": "kovex-load-kovex",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@kovex/core": "file:./kovex-core-0.1.0.tgz",
+    "mysql2": "3.24.6"
+  },
+  "devDependencies": {
+    "@kovex/build": "file:./kovex-build-0.1.0.tgz",
+    "@types/node": "26.6.6",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "@kovex/core": "file:./kovex-core-0.1.0.tgz"
+    }
+  }
+}

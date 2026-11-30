@@ -1,0 +1,110 @@
+{
+  "date": "2026-11-26T16:56:47.473Z",
+  "node": "v22.18.0",
+  "platform": "darwin",
+  "commit": "45bd6efb09beda7fce44bc173fd484fd56926b5a",
+  "dirty": true,
+  "cpus": 10,
+  "load": [
+    3.45361328125,
+    3.77783203125,
+    4.17431640625
+  ],
+  "options": {
+    "rounds": 3,
+    "seconds": 8
+  },
+  "rows": [
+    {
+      "server": "raw",
+      "route": "GET",
+      "requestsPerSecond": 76928,
+      "cpuMicrosPerRequest": 12.918714782602818,
+      "promisesPerRequest": 0,
+      "errorsPerRequest": 0,
+      "headerBytesPerReply": 163
+    },
+    {
+      "server": "raw",
+      "route": "POST",
+      "requestsPerSecond": 65354,
+      "cpuMicrosPerRequest": 15.27676653139174,
+      "promisesPerRequest": 0,
+      "errorsPerRequest": 0,
+      "headerBytesPerReply": 168
+    },
+    {
+      "server": "fastify",
+      "route": "GET",
+      "requestsPerSecond": 74400,
+      "cpuMicrosPerRequest": 13.281521980335729,
+      "promisesPerRequest": 2,
+      "errorsPerRequest": 0,
+      "headerBytesPerReply": 171
+    },
+    {
+      "server": "fastify",
+      "route": "POST",
+      "requestsPerSecond": 60328,
+      "cpuMicrosPerRequest": 16.407728884870824,
+      "promisesPerRequest": 2,
+      "errorsPerRequest": 0,
+      "headerBytesPerReply": 176
+    },
+    {
+      "server": "kovex",
+      "route": "GET",
+      "requestsPerSecond": 65654,
+      "cpuMicrosPerRequest": 15.032402783722516,
+      "promisesPerRequest": 6,
+      "errorsPerRequest": 0,
+      "headerBytesPerReply": 222
+    },
+    {
+      "server": "kovex",
+      "route": "POST",
+      "requestsPerSecond": 56528,
+      "cpuMicrosPerRequest": 17.515065236556662,
+      "promisesPerRequest": 8,
+      "errorsPerRequest": 0,
+      "headerBytesPerReply": 227
+    },
+    {
+      "server": "kovex-built",
+      "route": "GET",
+      "requestsPerSecond": 64296,
+      "cpuMicrosPerRequest": 15.361068461074133,
+      "promisesPerRequest": 6,
+      "errorsPerRequest": 0,
+      "headerBytesPerReply": 222
+    },
+    {
+      "server": "kovex-built",
+      "route": "POST",
+      "requestsPerSecond": 55484,
+      "cpuMicrosPerRequest": 17.860192870166376,
+      "promisesPerRequest": 8,
+      "errorsPerRequest": 0,
+      "headerBytesPerReply": 227
+    }
+  ],
+  "idle": {
+    "raw": {
+      "rssBytes": 53559296,
+      "heapUsedBytes": 6288504
+    },
+    "fastify": {
+      "rssBytes": 72581120,
+      "heapUsedBytes": 9540584
+    },
+    "kovex": {
+      "rssBytes": 86261760,
+      "heapUsedBytes": 13446640
+    },
+    "kovex-built": {
+      "rssBytes": 58982400,
+      "heapUsedBytes": 7819592
+    }
+  },
+  "handlerMicrosPerRequest": 0.68850389
+}

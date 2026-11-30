@@ -1,0 +1,76 @@
+{
+  "name": "@kovex/build",
+  "version": "0.1.0",
+  "description": "The kovex command line: build, the developer loop, and the validator generator.",
+  "license": "MIT",
+  "author": "PANURUT SIRINAPAISAN",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kovex-io/kovex.git",
+    "directory": "packages/build"
+  },
+  "homepage": "https://github.com/kovex-io/kovex#readme",
+  "bugs": {
+    "url": "https://github.com/kovex-io/kovex/issues"
+  },
+  "keywords": [
+    "backend",
+    "framework",
+    "cli",
+    "build",
+    "esbuild",
+    "typescript",
+    "hot-reload"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@kovex/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "esbuild": "0.28.2"
+  },
+  "peerDependencies": {
+    "@kovex/core": "workspace:*",
+    "typescript": ">=5.8"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@kovex/core": "workspace:*",
+    "@types/node": "^26.6.6",
+    "autocannon": "^8.0.0",
+    "typebox": "^1.4.6"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      }
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "tsc -p tsconfig.build.json"
+  },
+  "bin": {
+    "kovex": "./dist/cli.js"
+  }
+}

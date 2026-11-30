@@ -1,0 +1,210 @@
+{
+  "name": "@kovex/core",
+  "version": "0.1.0",
+  "description": "Kovex application core: routing, the request pipeline, plugins and the node:http transport.",
+  "license": "MIT",
+  "author": "PANURUT SIRINAPAISAN",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kovex-io/kovex.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/kovex-io/kovex#readme",
+  "bugs": {
+    "url": "https://github.com/kovex-io/kovex/issues"
+  },
+  "keywords": [
+    "backend",
+    "framework",
+    "http",
+    "node",
+    "typescript",
+    "validation",
+    "openapi"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "@kovex/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./internal": {
+      "@kovex/source": "./src/internal.ts",
+      "types": "./dist/internal.d.ts",
+      "import": "./dist/internal.js"
+    },
+    "./server": {
+      "@kovex/source": "./src/server/index.ts",
+      "types": "./dist/server/index.d.ts",
+      "import": "./dist/server/index.js"
+    },
+    "./testing": {
+      "@kovex/source": "./src/testing/index.ts",
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js"
+    },
+    "./content-negotiation": {
+      "@kovex/source": "./src/plugins/content-negotiation/index.ts",
+      "types": "./dist/plugins/content-negotiation/index.d.ts",
+      "import": "./dist/plugins/content-negotiation/index.js"
+    },
+    "./validation": {
+      "@kovex/source": "./src/plugins/validation/index.ts",
+      "types": "./dist/plugins/validation/index.d.ts",
+      "import": "./dist/plugins/validation/index.js"
+    },
+    "./docs": {
+      "@kovex/source": "./src/plugins/docs/index.ts",
+      "types": "./dist/plugins/docs/index.d.ts",
+      "import": "./dist/plugins/docs/index.js"
+    },
+    "./cors": {
+      "@kovex/source": "./src/plugins/cors/index.ts",
+      "types": "./dist/plugins/cors/index.d.ts",
+      "import": "./dist/plugins/cors/index.js"
+    },
+    "./security-headers": {
+      "@kovex/source": "./src/plugins/security-headers/index.ts",
+      "types": "./dist/plugins/security-headers/index.d.ts",
+      "import": "./dist/plugins/security-headers/index.js"
+    },
+    "./rate-limit": {
+      "@kovex/source": "./src/plugins/rate-limit/index.ts",
+      "types": "./dist/plugins/rate-limit/index.d.ts",
+      "import": "./dist/plugins/rate-limit/index.js"
+    },
+    "./auth": {
+      "@kovex/source": "./src/plugins/auth/index.ts",
+      "types": "./dist/plugins/auth/index.d.ts",
+      "import": "./dist/plugins/auth/index.js"
+    },
+    "./health": {
+      "@kovex/source": "./src/plugins/health/index.ts",
+      "types": "./dist/plugins/health/index.d.ts",
+      "import": "./dist/plugins/health/index.js"
+    },
+    "./metrics": {
+      "@kovex/source": "./src/plugins/metrics/index.ts",
+      "types": "./dist/plugins/metrics/index.d.ts",
+      "import": "./dist/plugins/metrics/index.js"
+    },
+    "./compression": {
+      "@kovex/source": "./src/plugins/compression/index.ts",
+      "types": "./dist/plugins/compression/index.d.ts",
+      "import": "./dist/plugins/compression/index.js"
+    },
+    "./cookies": {
+      "@kovex/source": "./src/plugins/cookies/index.ts",
+      "types": "./dist/plugins/cookies/index.d.ts",
+      "import": "./dist/plugins/cookies/index.js"
+    },
+    "./forms": {
+      "@kovex/source": "./src/plugins/forms/index.ts",
+      "types": "./dist/plugins/forms/index.d.ts",
+      "import": "./dist/plugins/forms/index.js"
+    },
+    "./session": {
+      "@kovex/source": "./src/plugins/session/index.ts",
+      "types": "./dist/plugins/session/index.d.ts",
+      "import": "./dist/plugins/session/index.js"
+    },
+    "./static": {
+      "@kovex/source": "./src/plugins/static/index.ts",
+      "types": "./dist/plugins/static/index.d.ts",
+      "import": "./dist/plugins/static/index.js"
+    }
+  },
+  "dependencies": {
+    "typebox": "^1.4.6"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./internal": {
+        "types": "./dist/internal.d.ts",
+        "import": "./dist/internal.js"
+      },
+      "./server": {
+        "types": "./dist/server/index.d.ts",
+        "import": "./dist/server/index.js"
+      },
+      "./testing": {
+        "types": "./dist/testing/index.d.ts",
+        "import": "./dist/testing/index.js"
+      },
+      "./content-negotiation": {
+        "types": "./dist/plugins/content-negotiation/index.d.ts",
+        "import": "./dist/plugins/content-negotiation/index.js"
+      },
+      "./validation": {
+        "types": "./dist/plugins/validation/index.d.ts",
+        "import": "./dist/plugins/validation/index.js"
+      },
+      "./docs": {
+        "types": "./dist/plugins/docs/index.d.ts",
+        "import": "./dist/plugins/docs/index.js"
+      },
+      "./cors": {
+        "types": "./dist/plugins/cors/index.d.ts",
+        "import": "./dist/plugins/cors/index.js"
+      },
+      "./security-headers": {
+        "types": "./dist/plugins/security-headers/index.d.ts",
+        "import": "./dist/plugins/security-headers/index.js"
+      },
+      "./rate-limit": {
+        "types": "./dist/plugins/rate-limit/index.d.ts",
+        "import": "./dist/plugins/rate-limit/index.js"
+      },
+      "./auth": {
+        "types": "./dist/plugins/auth/index.d.ts",
+        "import": "./dist/plugins/auth/index.js"
+      },
+      "./health": {
+        "types": "./dist/plugins/health/index.d.ts",
+        "import": "./dist/plugins/health/index.js"
+      },
+      "./metrics": {
+        "types": "./dist/plugins/metrics/index.d.ts",
+        "import": "./dist/plugins/metrics/index.js"
+      },
+      "./compression": {
+        "types": "./dist/plugins/compression/index.d.ts",
+        "import": "./dist/plugins/compression/index.js"
+      },
+      "./cookies": {
+        "types": "./dist/plugins/cookies/index.d.ts",
+        "import": "./dist/plugins/cookies/index.js"
+      },
+      "./forms": {
+        "types": "./dist/plugins/forms/index.d.ts",
+        "import": "./dist/plugins/forms/index.js"
+      },
+      "./session": {
+        "types": "./dist/plugins/session/index.d.ts",
+        "import": "./dist/plugins/session/index.js"
+      },
+      "./static": {
+        "types": "./dist/plugins/static/index.d.ts",
+        "import": "./dist/plugins/static/index.js"
+      }
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "tsc -p tsconfig.build.json"
+  }
+}
