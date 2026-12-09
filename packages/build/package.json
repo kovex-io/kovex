@@ -20,7 +20,9 @@
     "build",
     "esbuild",
     "typescript",
-    "hot-reload"
+    "hot-reload",
+    "kovex",
+    "dev-server"
   ],
   "engines": {
     "node": ">=22.18"
