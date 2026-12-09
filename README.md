@@ -2,7 +2,7 @@
 
 A backend framework for Node that is **pleasant to develop with and light**, and that does its work at build time where it can.
 
-> **Status: pre-alpha.** Kovex is not on npm yet, and the API can still change. Node 22.18 or newer is required.
+> **Status: pre-alpha.** Kovex 0.1.1 is on npm, and the API can still change. Node 22.18 or newer is required. Docs: https://kovex-io.github.io
 
 ## Why Kovex
 
@@ -21,7 +21,7 @@ pnpm add @kovex/core
 pnpm add -D @kovex/build    # the kovex command line
 ```
 
-Until Kovex is published, work from a clone of this repository instead (see [Development](#development)). The examples under `examples/` run as they are.
+The examples under `examples/` run from a clone of this repository (see [Development](#development)).
 
 Save this as `src/app.ts`:
 
