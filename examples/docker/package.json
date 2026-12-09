@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@kovex/core": "0.1.0"
+    "@kovex/core": "0.1.1"
   },
   "devDependencies": {
-    "@kovex/build": "0.1.0",
+    "@kovex/build": "0.1.1",
     "@types/node": "^26.6.6",
     "esbuild": "0.28.2",
     "typescript": "^7.0.2"

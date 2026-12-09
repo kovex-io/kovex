@@ -1,5 +1,11 @@
 # @kovex/core
 
+## 0.1.1
+
+### Patch Changes
+
+- The npm pages link to the Kovex site, https://kovex-io.github.io.
+
 ## 0.1.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@kovex/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Kovex application core: routing, the request pipeline, plugins and the node:http transport.",
   "license": "MIT",
   "author": "PANURUT SIRINAPAISAN",
@@ -9,7 +9,7 @@
     "url": "git+https://github.com/kovex-io/kovex.git",
     "directory": "packages/core"
   },
-  "homepage": "https://github.com/kovex-io/kovex#readme",
+  "homepage": "https://kovex-io.github.io",
   "bugs": {
     "url": "https://github.com/kovex-io/kovex/issues"
   },
