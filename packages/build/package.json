@@ -1,6 +1,6 @@
 {
   "name": "@kovex/build",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The kovex command line: build, the developer loop, and the validator generator.",
   "license": "MIT",
   "author": "PANURUT SIRINAPAISAN",
@@ -9,7 +9,7 @@
     "url": "git+https://github.com/kovex-io/kovex.git",
     "directory": "packages/build"
   },
-  "homepage": "https://github.com/kovex-io/kovex#readme",
+  "homepage": "https://kovex-io.github.io",
   "bugs": {
     "url": "https://github.com/kovex-io/kovex/issues"
   },
