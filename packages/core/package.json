@@ -20,7 +20,9 @@
     "node",
     "typescript",
     "validation",
-    "openapi"
+    "openapi",
+    "kovex",
+    "routing"
   ],
   "engines": {
     "node": ">=22.18"
@@ -119,7 +121,7 @@
     }
   },
   "dependencies": {
-    "typebox": "^1.4.6"
+    "typebox": "^1.4.9"
   },
   "files": [
     "dist",

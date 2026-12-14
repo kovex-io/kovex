@@ -20,7 +20,9 @@
     "build",
     "esbuild",
     "typescript",
-    "hot-reload"
+    "hot-reload",
+    "kovex",
+    "dev-server"
   ],
   "engines": {
     "node": ">=22.18"
@@ -48,9 +50,8 @@
   },
   "devDependencies": {
     "@kovex/core": "workspace:*",
-    "@types/node": "^26.6.6",
-    "autocannon": "^8.0.0",
-    "typebox": "^1.4.6"
+    "@types/node": "^26.6.12",
+    "typebox": "^1.4.9"
   },
   "files": [
     "dist",
