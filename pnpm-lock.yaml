@@ -24,8 +24,8 @@ importers:
         specifier: ^4.23.15
         version: 4.23.15
       typebox:
-        specifier: ^1.4.6
-        version: 1.4.6
+        specifier: ^1.4.9
+        version: 1.4.9
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -67,14 +67,14 @@ importers:
         specifier: ^8.0.0
         version: 8.0.0
       typebox:
-        specifier: ^1.4.6
-        version: 1.4.6
+        specifier: ^1.4.9
+        version: 1.4.9
 
   packages/core:
     dependencies:
       typebox:
-        specifier: ^1.4.6
-        version: 1.4.6
+        specifier: ^1.4.9
+        version: 1.4.9
 
 packages:
 
@@ -1096,8 +1096,8 @@ packages:
     resolution: {integrity: sha512-faYHw0anBbc/kWF3zFTEnxSFOAGUX9GFbOBthvDdLsIlEoWOFOtS0zgCiQYwIskL9iGXZL3kAXD8OoZ4GmMATA==}
     engines: {node: '>= 18'}
 
-  typebox@1.4.6:
-    resolution: {integrity: sha512-Yh8Mi4hzD7gqcuv9ZIk6HK1KVJKubTlfxaNxkrYK35HCvxoCjCuWVr8cBjQ/ChfA7yliPteJEBWHGFVGWDuF5Q==}
+  typebox@1.4.9:
+    resolution: {integrity: sha512-ZGAzjd4RT7qn4w1XmZ/J9tp8xM3rhBUcdJICsFcDhuGIaptSNJ8wbkvWDmi/1Q5Tt7ci41J2Zo4TWibq5F+tsw==}
 
   typescript@5.9.3:
     resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
@@ -2133,7 +2133,7 @@ snapshots:
       media-typer: 1.1.1
       mime-types: 3.0.2
 
-  typebox@1.4.6: {}
+  typebox@1.4.9: {}
 
   typescript@5.9.3: {}
 
