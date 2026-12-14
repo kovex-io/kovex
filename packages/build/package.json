@@ -51,7 +51,6 @@
   "devDependencies": {
     "@kovex/core": "workspace:*",
     "@types/node": "^26.6.6",
-    "autocannon": "^8.0.0",
     "typebox": "^1.4.9"
   },
   "files": [
