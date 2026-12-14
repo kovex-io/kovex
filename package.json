@@ -22,7 +22,7 @@
   "devDependencies": {
     "@changesets/cli": "3.0.3",
     "@types/node": "^26.6.6",
-    "autocannon": "^8.0.0",
+    "autocannon": "^9.0.0",
     "esbuild": "0.28.2",
     "tsx": "^4.23.15",
     "typebox": "^1.4.6",
