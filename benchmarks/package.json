@@ -10,6 +10,6 @@
     "@kovex/core": "workspace:*",
     "autocannon": "^8.0.0",
     "express": "5.3.0",
-    "fastify": "5.12.8"
+    "fastify": "5.12.10"
   }
 }
