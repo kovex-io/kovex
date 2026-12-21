@@ -24,7 +24,7 @@
     "@types/node": "^26.6.12",
     "autocannon": "^8.0.0",
     "esbuild": "0.28.2",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typebox": "^1.4.9",
     "typescript": "^7.0.2",
     "typescript-ast": "npm:typescript@5.9.3"
